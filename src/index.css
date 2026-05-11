@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+@import "tailwindcss";
+
+@font-face {
+	font-family: "Terminus";
+	src: url("/assets/fonts/terminus-webfont.woff2") format("woff2");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@theme {
+	--font-terminus: "Terminus", monospace;
+	--font-spacemnono: "Space Mono", monospace;
+}
+
+:root {
+	--noise-opacity: 0.7;
+	--grunge-overlay-opacity: 0.9;
+	--main-color: #f32121;
+	--main-color-40: #f3212166;
+	--bg-color: 243, 33, 33;
+	--bg-opacity: 0.15;
+}
+
+@keyframes noise {
+	0% {
+		background: url("/assets/images/noise-textures/noisy-texture-200x200-1.png");
+	}
+	25% {
+		background: url("/assets/images/noise-textures/noisy-texture-200x200-2.png");
+	}
+	50% {
+		background: url("/assets/images/noise-textures/noisy-texture-200x200-3.png");
+	}
+	75% {
+		background: url("/assets/images/noise-textures/noisy-texture-200x200-4.png");
+	}
+}
+
+.noise-overlay {
+	background-blend-mode: multiply;
+	background: url("/assets/images/noise-textures/noisy-texture-200x200-1.png");
+	filter: contrast(1.5) brightness(0.4) hue-rotate(90deg);
+	opacity: var(--noise-opacity, 0.4);
+	mask-image: radial-gradient(
+		circle,
+		rgba(0, 0, 0, 1) 30%,
+		rgba(0, 0, 0, 0) 150%
+	);
+	mask-size: cover;
+	mask-position: center;
+	animation: noise 0.3s steps(4) infinite;
+}
+
+.grunge-overlay {
+	background: url("/assets/images/grunge.jpg");
+	background-size: cover;
+	mix-blend-mode: color-dodge;
+	opacity: var(--grunge-overlay-opacity, 0.9);
+}
+/* Glow text effects */
+.text-glow {
+	text-shadow:
+		0 0 5px var(--main-color-40),
+		0 0 35px var(--main-color),
+		0 0 10px var(--main-color);
+}
+
+.text-glow-pre {
+	text-shadow:
+		0 0 5px var(--main-color-40),
+		0 0 35px var(--main-color),
+		0 0 0px var(--main-color);
+}
+
+.text-glow-prep {
+	text-shadow:
+		0 0 5px var(--main-color-40),
+		0 0 18px var(--main-color),
+		0 0 0px var(--main-color);
+}
+
+@media (max-width: 768px) {
+	.text-glow,
+	.text-glow-pre {
+		text-shadow:
+			0 0 9px var(--main-color-40),
+			0 0 4px var(--main-color);
+	}
+}
+
+.not {
+	background:
+		radial-gradient(
+			ellipse at center,
+			rgba(0, 0, 0, 0) 50%,
+			rgba(var(--bg-color), 0.2) 250%
+		),
+		rgba(var(--bg-color), var(--bg-opacity));
+}
